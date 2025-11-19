@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Výukové materiály — Adéla</title>
+  <meta name="description" content="Výukové materiály, fotogalerie a osobní zdroje pro studenty.">
+  <!-- Modern, neutral font stack; můžete změnit na Google Fonts pokud chcete -->
+  <style>
+    :root{
+      --accent:#264653; /* tmavá petrolejová */
+      --accent-2:#2a9d8f; /* sekundární */
+      --muted:#6c757d;
+      --bg:#f7f8fb;
+      --card:#ffffff;
+      --radius:12px;
+      --max-width:1100px;
+      --gap:18px;
+      --glass: rgba(255,255,255,0.6);
+      --shadow: 0 6px 18px rgba(38,70,83,0.08);
+      --ff-system: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+
+    /* Reset */
+    *{box-sizing:border-box}
+    html,body{height:100%;}
+    body{
+      margin:0;
+      font-family:var(--ff-system);
+      background:linear-gradient(180deg,var(--bg),#eef3f7 100%);
+      color:#102a43;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.45;
+      padding:24px 12px;
+      display:flex;
+      justify-content:center;
+    }
+
+    /* page frame */
+    .site{width:100%;max-width:var(--max-width);}
+    header{
+      display:flex;align-items:center;gap:16px;justify-content:space-between;
+      background:var(--card);padding:18px;border-radius:var(--radius);box-shadow:var(--shadow);
+      margin-bottom:20px;align-self:stretch;
+    }
+
+    .brand{display:flex;gap:12px;align-items:center}
+    .logo{
+      width:56px;height:56px;border-radius:10px;background:linear-gradient(135deg,var(--accent),var(--accent-2));
+      display:grid;place-items:center;color:white;font-weight:700;font-size:20px;box-shadow:0 6px 20px rgba(42,157,143,0.18);
+    }
+    h1{font-size:18px;margin:0}
+    header p{margin:0;color:var(--muted);font-size:13px}
+
+    /* nav */
+    nav{display:flex;gap:12px;align-items:center}
+    .nav-list{display:flex;gap:10px;align-items:center;margin:0;padding:0;list-style:none}
+    .nav-list a{display:inline-block;padding:8px 12px;border-radius:8px;text-decoration:none;color:var(--accent);font-weight:600}
+    .nav-list a.active, .nav-list a:hover{background:var(--accent-2);color:white;box-shadow:0 4px 12px rgba(42,157,143,0.12)}
+
+    /* layout */
+    main{display:grid;grid-template-columns:1fr 320px;gap:var(--gap);align-items:start}
+    .content{background:var(--card);padding:20px;border-radius:12px;box-shadow:var(--shadow)}
+    .aside{background:linear-gradient(180deg,var(--glass), rgba(255,255,255,0.5));padding:18px;border-radius:12px;min-height:120px}
+
+    h2{margin-top:0;color:var(--accent)}
+    p.lead{color:var(--muted);margin-top:6px}
+
+    /* sections */
+    .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+    .card{background:#fff;padding:14px;border-radius:10px;border:1px solid rgba(16,42,67,0.04)}
+    .card h3{margin:0 0 8px 0;font-size:15px}
+    .card p{margin:0;color:var(--muted);font-size:14px}
+
+    /* gallery */
+    .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+    .gallery img{width:100%;height:150px;object-fit:cover;border-radius:8px}
+
+    /* responsive */
+    @media (max-width:900px){main{grid-template-columns:1fr;}.gallery{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}}
+    @media (max-width:540px){.gallery img{height:110px}}
+
+    /* footer */
+    footer{margin-top:18px;text-align:center;color:var(--muted);font-size:13px}
+
+    /* utilities */
+    .muted{color:var(--muted)}
+    .small{font-size:13px}
+
+    /* search & actions */
+    .search{display:flex;gap:8px}
+    .search input{border:1px solid rgba(16,42,67,0.07);padding:8px;border-radius:8px;flex:1}
+    .btn{display:inline-block;padding:8px 12px;border-radius:9px;background:var(--accent);color:white;text-decoration:none;font-weight:600}
+
+    /* contact form */
+    form label{display:block;font-weight:600;margin:8px 0 6px;font-size:13px}
+    form input, form textarea{width:100%;padding:10px;border-radius:8px;border:1px solid rgba(16,42,67,0.06);resize:vertical}
+    form button{margin-top:12px}
+
+    /* subtle animations */
+    .fade{animation:fadeIn .36s ease both}
+    @keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+    /* visually hidden for accessibility */
+    .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+    /* page header image */
+    .hero{display:grid;grid-template-columns:1fr 220px;gap:16px;align-items:center}
+    .hero .visual{border-radius:10px;overflow:hidden}
+    .hero img{width:100%;height:160px;object-fit:cover}
+    .meta{font-size:13px;color:var(--muted)}
+
+    /* small tweaks for links inside content */
+    .content a{color:var(--accent-2);text-decoration:underline}
+
+  </style>
+</head>
+<body>
+  <div class="site">
+    <header role="banner">
+      <div class="brand">
+        <div class="logo" aria-hidden>VM</div>
+        <div>
+          <h1>Výukové materiály — Adéla</h1>
+          <p class="muted">Praktické poznámky, kurzy a zdroje pro studenty</p>
+        </div>
+      </div>
+
+      <nav role="navigation" aria-label="Hlavní navigace">
+        <ul class="nav-list">
+          <li><a href="#home" class="active" data-route>Domů</a></li>
+          <li><a href="#materialy" data-route>Materiály</a></li>
+          <li><a href="#fotogalerie" data-route>Fotogalerie</a></li>
+          
+          <li><a href="#literatura" data-route>Literatura</a></li>
+          <li><a href="#kontakt" data-route>Kontakt</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main>
+      <section class="content fade" id="page-content" tabindex="0">
+        <!-- Pages will be injected here by JS -->
+      </section>
+
+      <aside class="aside" aria-label="Boční panel">
+        <div class="small muted">Rychlé odkazy</div>
+        <ul style="padding-left:18px">
+          <li><a href="#materialy" data-route>Materiály k maturitě</a></li>
+          <li><a href="#kurzy" data-route>Zdravotnické kurzy</a></li>
+          <li><a href="#fotogalerie" data-route>Galerie</a></li>
+          <li><a href="#kontakt" data-route>Kontakt</a></li>
+        </ul>
+
+        <div style="margin-top:12px">
+          <div class="small muted">Vyhledat v materiálech</div>
+          <div class="search" style="margin-top:8px">
+            <input id="search" placeholder="např. biologie - dýchací soustava" aria-label="Hledat materiály">
+            <button class="btn" id="srchBtn">Hledat</button>
+          </div>
+        </div>
+
+        <div style="margin-top:16px">
+          <div class="small muted">Kontakt</div>
+          <p class="small">Email: <a href="mailto:adela.troblova@seznam.cz">adela.troblova@seznam.cz</a></p>
+        </div>
+      </aside>
+    </main>
+
+    <footer>
+      <p>© <span id="year"></span> Výukové materiály — vytvořeno Adélou. Design: čistý a funkční.</p>
+    </footer>
+  </div>
+
+  <script>
+    // Jednostránková aplikace: obsah stránek jako šablony
+    const pages = {
+      home: `
+        <article>
+          <div class="hero">
+            <div>
+              <h2>Vítejte</h2>
+              <p class="lead">Tento web shromažďuje výukové materiály, poznámky a zdroje, které ti pomohou při přípravě na maturitu i přijímačky. Obsah je strukturován a snadno dostupný — cíl je funkčnost a přehlednost.</p>
+
+              <div class="grid" style="margin-top:14px">
+                <div class="card">
+                  <h3>Maturita</h3>
+                  <p>Poznámky, shrnutí a odkazy k nejčastějším maturitním tématům z češtiny, biologie, chemie a fyziky.</p>
+                </div>
+                <div class="card">
+                  <h3>Přijímačky</h3>
+                  <p>Materiály a testy pro přijímačky na medicínu a jiné obory — tipy, často kladené otázky a cvičné testy.</p>
+                </div>
+                <div class="card">
+                  <h3>Zdravotnické kurzy</h3>
+                  <p>Postupy první pomoci, resuscitace, a osvědčení, která jsi absolvovala (možnost nahrát skeny certifikátů).</p>
+                </div>
+                <div class="card">
+                  <h3>Studijní plán</h3>
+                  <p>Jednoduché šablony rozvržení učení a plánování přípravy na zkoušky.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="visual">
+              <img src="https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?w=800" alt="Studium - ilustrační obrázek">
+              <div class="meta">Ilustrace: studium a organizace.</div>
+            </div>
+          </div>
+
+          <hr style="margin:18px 0">
+
+          <section>
+            <h3>Co můžeš najít</h3>
+            <p>Strukturované texty, odkazy na externí zdroje, pdf ke stažení a krátká videa vysvětlující klíčové koncepty. Pokud chceš, mohu přidat možnost přihlášení a správu dokumentů (to je krok navíc).</p>
+          </section>
+        </article>
+      `,
+
+      materialy: `
+        <article>
+          <h2>Materiály</h2>
+          <p class="lead">Vyber oblast a stáhni si shrnutí nebo si zobraz klíčové body přímo zde.</p>
+
+          <section style="margin-top:12px">
+            <h3 id="maturita">Maturita</h3>
+            <p>Obsahuje poznámky k těmto předmětům:</p>
+            <ul>
+              <li><a href="#">Čeština — slohové útvary a literární přehled</a></li>
+              <li><a href="#">Biologie — buňka, látková výměna, dýchací soustava</a></li>
+              <li><a href="#">Chemie — základy organické chemie</a></li>
+              <li><a href="#">Fyzika — mechanika a elektřina</a></li>
+            </ul>
+          </section>
+
+          <section style="margin-top:12px">
+            <h3 id="prijimacky">Přijímačky na VŠ</h3>
+            <p>Tipy na testy a doporučené zdroje. Přidej sem cvičné testy nebo odkaz na sdílené dokumenty.</p>
+          </section>
+
+          <section style="margin-top:12px">
+            <h3 id="kurzy">Zdravotnické kurzy</h3>
+            <p>Shrnutí postupů první pomoci, resuscitace a právní aspekty role zdravotníka zotavovacích akcí (ZZA).</p>
+            <ul>
+              <li><strong>Základy první pomoci</strong> — jednoduché kroky při krvácení, zlomeninách a šoku.</li>
+              <li><strong>Resuscitace (RKO)</strong> — základní postupy a doporučení.</li>
+              <li><strong>Organizace kurzu</strong> — osvědčení, rozvrh a doporučené materiály.</li>
+            </ul>
+          </section>
+
+        </article>
+      `,
+
+      fotogalerie: `
+        <article>
+          <h2>Fotogalerie</h2>
+          <p class="lead">Krátká ukázka z akcí, které se vztahují k tématu webu: výuka, kurzy a volnočasové aktivity.</p>
+
+          <div class="gallery" style="margin-top:12px">
+            <img src="https://images.unsplash.com/photo-1511988617509-a57c8a288659?w=800" alt="učebnice a poznámky">
+            <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=800" alt="psaní poznámek">
+            <img src="https://images.unsplash.com/photo-1579154204601-01588f351e67?w=800" alt="laboratoř">
+            <img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=800" alt="student skupina">
+            <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=800" alt="venkovní výcvik">
+            <img src="https://images.unsplash.com/photo-1496307042754-b4aa456c4a2d?w=800" alt="kurz první pomoci">
+          </div>
+
+          <section style="margin-top:12px">
+            <h3>Video</h3>
+            <p>Krátké instruktážní video:</p>
+            <iframe width="100%" height="315" src="https://www.youtube.com/embed/52Gg9CqhbP8" title="Instruktážní video" frameborder="0" allowfullscreen></iframe>
+          </section>
+        </article>
+      `,
+
+      
+
+      literatura: `
+        <article>
+          <h2>Literatura</h2>
+          <p class="lead">Seznam knih a autorů, které mě inspirují a které doporučuji ke čtení.</p>
+
+          <section>
+            <h3>Doporučené knihy</h3>
+            <ul>
+              <li>George Orwell – 1984</li>
+              <li>Ernest Hemingway – Stařec a moře</li>
+              <li>Haruki Murakami – Kafka na pobřeží</li>
+              <li>J.K. Rowling – Harry Potter</li>
+              <li>Jane Austen – Pýcha a předsudek</li>
+            </ul>
+          </section>
+
+          <section style="margin-top:12px">
+            <h3>Proč čtu</h3>
+            <p>Čtení pomáhá strukturám myšlení a rozvíjí empatii. Doporučuji si vést poznámky po přečtení kapitol a vytvářet si krátké souhrny pro zapamatování.</p>
+          </section>
+        </article>
+      `,
+
+      kontakt: `
+        <article>
+          <h2>Kontakt</h2>
+          <p class="lead">Máte dotaz, návrh na materiál nebo připomínku? Napište mi.</p>
+
+          <form id="contactForm" action="mailto:adela.troblova@seznam.cz" method="post" enctype="text/plain">
+            <label for="jmeno">Jméno</label>
+            <input id="jmeno" name="jmeno" required>
+
+            <label for="email">E-mail</label>
+            <input id="email" name="email" type="email" required>
+
+            <label for="zprava">Zpráva</label>
+            <textarea id="zprava" name="zprava" rows="6" required></textarea>
+
+            <button class="btn" type="submit">Odeslat</button>
+          </form>
+
+          <section style="margin-top:12px">
+            <h3>Kde nás najdete</h3>
+            <iframe
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2562.517795897783!2d14.097737176027125!3d50.14306397152643!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x470b9d9235c93613%3A0xa0b29e0de4e02857!2sGymn%C3%A1zium%20Kladno%2C%20n%C3%A1m.%20Edvarda%20Bene%C5%A1e%201573!5e0!3m2!1scs!2scz!4v1731335333000!5m2!1scs!2scz"
+              width="100%" height="220" style="border:0;border-radius:8px;" allowfullscreen="" loading="lazy"></iframe>
+          </section>
+        </article>
+      `
+    };
+
+    // jednoduchý router
+    function render(route){
+      const el = document.getElementById('page-content');
+      const content = pages[route] || pages.home;
+      el.innerHTML = content;
+      document.querySelectorAll('.nav-list a').forEach(a=>a.classList.remove('active'));
+      const active = document.querySelector(`.nav-list a[href="#${route}"]`);
+      if(active) active.classList.add('active');
+      // nastavit focus pro přístupnost
+      el.focus();
+    }
+
+    // inicializace
+    function init(){
+      // změnit obsah podle hash
+      function onHash(){
+        const h = location.hash.replace('#','') || 'home';
+        render(h);
+      }
+      window.addEventListener('hashchange', onHash);
+      document.querySelectorAll('[data-route]').forEach(a=>{
+        a.addEventListener('click', (e)=>{
+          // nechte link fungovat klasicky: změní hash
+        });
+      });
+      // search button (jen jednoduchý příklad)
+      document.getElementById('srchBtn').addEventListener('click', ()=>{
+        const q = document.getElementById('search').value.trim();
+        if(!q) return alert('Zadej hledaný výraz');
+        // pro demo: přesměruj na materiály a zvýrazni
+        location.hash = 'materialy';
+        setTimeout(()=>alert('Hledání: "'+q+'" — v budoucnu mohu přidat plnohodnotné vyhledávání.'),200);
+      });
+
+      // jednoduchá validace odeslání formuláře
+      document.addEventListener('submit', (e)=>{
+        if(e.target && e.target.id==='contactForm'){
+          // necháme odeslání přes mailto — ale upozorníme uživatele
+          e.preventDefault();
+          const jmeno = document.getElementById('jmeno').value.trim();
+          const email = document.getElementById('email').value.trim();
+          const zprava = document.getElementById('zprava').value.trim();
+          if(!jmeno||!email||!zprava){ alert('Vyplň všechny povinné položky.'); return; }
+          // vytvoříme mailto odkaz
+          const subject = encodeURIComponent('Kontakt z webu: ' + jmeno);
+          const body = encodeURIComponent(zprava + '\n\nEmail: ' + email);
+          window.location.href = `mailto:adela.troblova@seznam.cz?subject=${subject}&body=${body}`;
+        }
+      });
+
+      // nastavení počáteční stránky
+      onHash();
+
+      // aktualizace roku ve footeru
+      document.getElementById('year').textContent = new Date().getFullYear();
+    }
+
+    init();
+  </script>
+</body>
+</html>
